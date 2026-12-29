@@ -1,0 +1,33 @@
+@import 'tailwindcss';
+
+body {
+	font-family: 'Inter Variable', sans-serif;
+	scroll-behavior: smooth;
+}
+
+@theme {
+	--font-sans: 'Inter Variable', sans-serif;
+	--font-heading: 'Space Grotesk Variable', sans-serif;
+	--font-display: 'Syne Variable', sans-serif;
+	--color-accent: #a3e635;
+}
+
+@property --angle {
+	syntax: '<angle>';
+	initial-value: 0deg;
+	inherits: false;
+}
+
+@keyframes spin-border {
+	to {
+		--angle: 360deg;
+	}
+}
+
+.glow-border {
+	border: 2px solid transparent;
+	background:
+		linear-gradient(#060708, #060708) padding-box,
+		conic-gradient(from var(--angle), transparent 60%, #a3e635, transparent) border-box;
+	animation: spin-border 3s linear infinite;
+}
